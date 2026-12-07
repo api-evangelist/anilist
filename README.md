@@ -66,7 +66,7 @@
 
 AniList is an anime and manga database, tracking, and social platform serving over 500,000 anime and manga entries along with character, staff, studio, user, activity, review, recommendation, and forum thread data. The primary developer surface is a free public GraphQL API at https://graphql.anilist.co, with OAuth2 authentication (Authorization Code, Implicit, and Auth Pin flows) for read/write operations against user list and social data.
 
-**Areas:** Anime · Manga · Entertainment · Media · Social · Database · GraphQL · Authentication · Public APIs
+**Areas:** Anime · Manga · Entertainment · Media · Social · Database · GraphQL · OAuth · Public APIs · Authentication
 
 ## AniList on APIs.io
 
@@ -92,9 +92,9 @@ GraphQL schemas.
 
 Which operations an agent can call, which act, and which need a human in the loop.
 
-- [Anilist Agentic Access](https://apis.io/agentic-access/anilist/anilist-agentic-access/)
+- [AniList Agentic Access](https://apis.io/agentic-access/anilist/anilist-agentic-access/)
 
-#### JSON Schema (28)
+#### JSON Schema (32)
 
 The data models the API reads and writes.
 
@@ -103,6 +103,8 @@ The data models the API reads and writes.
 - [CharacterImage](https://apis.io/schemas/anilist/anilist-characterimage/)
 - [CharacterName](https://apis.io/schemas/anilist/anilist-charactername/)
 - [FuzzyDate](https://apis.io/schemas/anilist/anilist-fuzzydate/)
+- [GraphQLRequest](https://apis.io/schemas/anilist/anilist-graph-qlrequest/)
+- [GraphQLResponse](https://apis.io/schemas/anilist/anilist-graph-qlresponse/)
 - [GraphQLError](https://apis.io/schemas/anilist/anilist-graphqlerror/)
 - [GraphQLRequest](https://apis.io/schemas/anilist/anilist-graphqlrequest/)
 - [GraphQLResponse](https://apis.io/schemas/anilist/anilist-graphqlresponse/)
@@ -121,39 +123,37 @@ The data models the API reads and writes.
 - [Studio](https://apis.io/schemas/anilist/anilist-studio/)
 - [Thread](https://apis.io/schemas/anilist/anilist-thread/)
 - [ThreadComment](https://apis.io/schemas/anilist/anilist-threadcomment/)
-- [TokenRequest](https://apis.io/schemas/anilist/anilist-tokenrequest/)
-- [TokenResponse](https://apis.io/schemas/anilist/anilist-tokenresponse/)
-- …and 3 more published on APIs.io
+- …and 7 more published on APIs.io
 
 #### JSON Structure (28)
 
 Data models expressed in JSON Structure.
 
-- [Anilist Airingschedule Structure](https://apis.io/json-structure/anilist/anilist-airingschedule-structure/)
-- [Anilist Character Structure](https://apis.io/json-structure/anilist/anilist-character-structure/)
-- [Anilist Characterimage Structure](https://apis.io/json-structure/anilist/anilist-characterimage-structure/)
-- [Anilist Charactername Structure](https://apis.io/json-structure/anilist/anilist-charactername-structure/)
-- [Anilist Fuzzydate Structure](https://apis.io/json-structure/anilist/anilist-fuzzydate-structure/)
-- [Anilist Graphqlerror Structure](https://apis.io/json-structure/anilist/anilist-graphqlerror-structure/)
-- [Anilist Graphqlrequest Structure](https://apis.io/json-structure/anilist/anilist-graphqlrequest-structure/)
-- [Anilist Graphqlresponse Structure](https://apis.io/json-structure/anilist/anilist-graphqlresponse-structure/)
-- [Anilist Media Structure](https://apis.io/json-structure/anilist/anilist-media-structure/)
-- [Anilist Mediacoverimage Structure](https://apis.io/json-structure/anilist/anilist-mediacoverimage-structure/)
-- [Anilist Medialist Structure](https://apis.io/json-structure/anilist/anilist-medialist-structure/)
-- [Anilist Medialistcollection Structure](https://apis.io/json-structure/anilist/anilist-medialistcollection-structure/)
-- [Anilist Mediatag Structure](https://apis.io/json-structure/anilist/anilist-mediatag-structure/)
-- [Anilist Mediatitle Structure](https://apis.io/json-structure/anilist/anilist-mediatitle-structure/)
-- [Anilist Pageinfo Structure](https://apis.io/json-structure/anilist/anilist-pageinfo-structure/)
-- [Anilist Recommendation Structure](https://apis.io/json-structure/anilist/anilist-recommendation-structure/)
-- [Anilist Review Structure](https://apis.io/json-structure/anilist/anilist-review-structure/)
-- [Anilist Staff Structure](https://apis.io/json-structure/anilist/anilist-staff-structure/)
-- [Anilist Staffimage Structure](https://apis.io/json-structure/anilist/anilist-staffimage-structure/)
-- [Anilist Staffname Structure](https://apis.io/json-structure/anilist/anilist-staffname-structure/)
-- [Anilist Studio Structure](https://apis.io/json-structure/anilist/anilist-studio-structure/)
-- [Anilist Thread Structure](https://apis.io/json-structure/anilist/anilist-thread-structure/)
-- [Anilist Threadcomment Structure](https://apis.io/json-structure/anilist/anilist-threadcomment-structure/)
-- [Anilist Tokenrequest Structure](https://apis.io/json-structure/anilist/anilist-tokenrequest-structure/)
-- [Anilist Tokenresponse Structure](https://apis.io/json-structure/anilist/anilist-tokenresponse-structure/)
+- [AniList Airingschedule Structure](https://apis.io/json-structure/anilist/anilist-airingschedule-structure/)
+- [AniList Character Structure](https://apis.io/json-structure/anilist/anilist-character-structure/)
+- [AniList Characterimage Structure](https://apis.io/json-structure/anilist/anilist-characterimage-structure/)
+- [AniList Charactername Structure](https://apis.io/json-structure/anilist/anilist-charactername-structure/)
+- [AniList Fuzzydate Structure](https://apis.io/json-structure/anilist/anilist-fuzzydate-structure/)
+- [AniList Graphqlerror Structure](https://apis.io/json-structure/anilist/anilist-graphqlerror-structure/)
+- [AniList Graphqlrequest Structure](https://apis.io/json-structure/anilist/anilist-graphqlrequest-structure/)
+- [AniList Graphqlresponse Structure](https://apis.io/json-structure/anilist/anilist-graphqlresponse-structure/)
+- [AniList Media Structure](https://apis.io/json-structure/anilist/anilist-media-structure/)
+- [AniList Mediacoverimage Structure](https://apis.io/json-structure/anilist/anilist-mediacoverimage-structure/)
+- [AniList Medialist Structure](https://apis.io/json-structure/anilist/anilist-medialist-structure/)
+- [AniList Medialistcollection Structure](https://apis.io/json-structure/anilist/anilist-medialistcollection-structure/)
+- [AniList Mediatag Structure](https://apis.io/json-structure/anilist/anilist-mediatag-structure/)
+- [AniList Mediatitle Structure](https://apis.io/json-structure/anilist/anilist-mediatitle-structure/)
+- [AniList Pageinfo Structure](https://apis.io/json-structure/anilist/anilist-pageinfo-structure/)
+- [AniList Recommendation Structure](https://apis.io/json-structure/anilist/anilist-recommendation-structure/)
+- [AniList Review Structure](https://apis.io/json-structure/anilist/anilist-review-structure/)
+- [AniList Staff Structure](https://apis.io/json-structure/anilist/anilist-staff-structure/)
+- [AniList Staffimage Structure](https://apis.io/json-structure/anilist/anilist-staffimage-structure/)
+- [AniList Staffname Structure](https://apis.io/json-structure/anilist/anilist-staffname-structure/)
+- [AniList Studio Structure](https://apis.io/json-structure/anilist/anilist-studio-structure/)
+- [AniList Thread Structure](https://apis.io/json-structure/anilist/anilist-thread-structure/)
+- [AniList Threadcomment Structure](https://apis.io/json-structure/anilist/anilist-threadcomment-structure/)
+- [AniList Tokenrequest Structure](https://apis.io/json-structure/anilist/anilist-tokenrequest-structure/)
+- [AniList Tokenresponse Structure](https://apis.io/json-structure/anilist/anilist-tokenresponse-structure/)
 - …and 3 more published on APIs.io
 
 #### JSON-LD (1)
@@ -166,31 +166,31 @@ Linked-data contexts for the provider's vocabulary.
 
 Example requests and responses.
 
-- [Anilist Airingschedule Example](https://apis.io/examples/anilist/anilist-airingschedule-example/)
-- [Anilist Character Example](https://apis.io/examples/anilist/anilist-character-example/)
-- [Anilist Characterimage Example](https://apis.io/examples/anilist/anilist-characterimage-example/)
-- [Anilist Charactername Example](https://apis.io/examples/anilist/anilist-charactername-example/)
-- [Anilist Fuzzydate Example](https://apis.io/examples/anilist/anilist-fuzzydate-example/)
-- [Anilist Graphqlerror Example](https://apis.io/examples/anilist/anilist-graphqlerror-example/)
-- [Anilist Graphqlrequest Example](https://apis.io/examples/anilist/anilist-graphqlrequest-example/)
-- [Anilist Graphqlresponse Example](https://apis.io/examples/anilist/anilist-graphqlresponse-example/)
-- [Anilist Media Example](https://apis.io/examples/anilist/anilist-media-example/)
-- [Anilist Mediacoverimage Example](https://apis.io/examples/anilist/anilist-mediacoverimage-example/)
-- [Anilist Medialist Example](https://apis.io/examples/anilist/anilist-medialist-example/)
-- [Anilist Medialistcollection Example](https://apis.io/examples/anilist/anilist-medialistcollection-example/)
-- [Anilist Mediatag Example](https://apis.io/examples/anilist/anilist-mediatag-example/)
-- [Anilist Mediatitle Example](https://apis.io/examples/anilist/anilist-mediatitle-example/)
-- [Anilist Pageinfo Example](https://apis.io/examples/anilist/anilist-pageinfo-example/)
-- [Anilist Recommendation Example](https://apis.io/examples/anilist/anilist-recommendation-example/)
-- [Anilist Review Example](https://apis.io/examples/anilist/anilist-review-example/)
-- [Anilist Staff Example](https://apis.io/examples/anilist/anilist-staff-example/)
-- [Anilist Staffimage Example](https://apis.io/examples/anilist/anilist-staffimage-example/)
-- [Anilist Staffname Example](https://apis.io/examples/anilist/anilist-staffname-example/)
-- [Anilist Studio Example](https://apis.io/examples/anilist/anilist-studio-example/)
-- [Anilist Thread Example](https://apis.io/examples/anilist/anilist-thread-example/)
-- [Anilist Threadcomment Example](https://apis.io/examples/anilist/anilist-threadcomment-example/)
-- [Anilist Tokenrequest Example](https://apis.io/examples/anilist/anilist-tokenrequest-example/)
-- [Anilist Tokenresponse Example](https://apis.io/examples/anilist/anilist-tokenresponse-example/)
+- [AniList Airingschedule Example](https://apis.io/examples/anilist/anilist-airingschedule-example/)
+- [AniList Character Example](https://apis.io/examples/anilist/anilist-character-example/)
+- [AniList Characterimage Example](https://apis.io/examples/anilist/anilist-characterimage-example/)
+- [AniList Charactername Example](https://apis.io/examples/anilist/anilist-charactername-example/)
+- [AniList Fuzzydate Example](https://apis.io/examples/anilist/anilist-fuzzydate-example/)
+- [AniList Graphqlerror Example](https://apis.io/examples/anilist/anilist-graphqlerror-example/)
+- [AniList Graphqlrequest Example](https://apis.io/examples/anilist/anilist-graphqlrequest-example/)
+- [AniList Graphqlresponse Example](https://apis.io/examples/anilist/anilist-graphqlresponse-example/)
+- [AniList Media Example](https://apis.io/examples/anilist/anilist-media-example/)
+- [AniList Mediacoverimage Example](https://apis.io/examples/anilist/anilist-mediacoverimage-example/)
+- [AniList Medialist Example](https://apis.io/examples/anilist/anilist-medialist-example/)
+- [AniList Medialistcollection Example](https://apis.io/examples/anilist/anilist-medialistcollection-example/)
+- [AniList Mediatag Example](https://apis.io/examples/anilist/anilist-mediatag-example/)
+- [AniList Mediatitle Example](https://apis.io/examples/anilist/anilist-mediatitle-example/)
+- [AniList Pageinfo Example](https://apis.io/examples/anilist/anilist-pageinfo-example/)
+- [AniList Recommendation Example](https://apis.io/examples/anilist/anilist-recommendation-example/)
+- [AniList Review Example](https://apis.io/examples/anilist/anilist-review-example/)
+- [AniList Staff Example](https://apis.io/examples/anilist/anilist-staff-example/)
+- [AniList Staffimage Example](https://apis.io/examples/anilist/anilist-staffimage-example/)
+- [AniList Staffname Example](https://apis.io/examples/anilist/anilist-staffname-example/)
+- [AniList Studio Example](https://apis.io/examples/anilist/anilist-studio-example/)
+- [AniList Thread Example](https://apis.io/examples/anilist/anilist-thread-example/)
+- [AniList Threadcomment Example](https://apis.io/examples/anilist/anilist-threadcomment-example/)
+- [AniList Tokenrequest Example](https://apis.io/examples/anilist/anilist-tokenrequest-example/)
+- [AniList Tokenresponse Example](https://apis.io/examples/anilist/anilist-tokenresponse-example/)
 - …and 3 more published on APIs.io
 
 #### Collections (3)
@@ -200,6 +200,13 @@ Postman and Open Collection request collections.
 - [AniList GraphQL API v2](https://apis.io/collections/anilist/open-anilist/)
 - [AniList API v2 GraphQL API](https://apis.io/collections/anilist/open-anilist-graphql-api/)
 - [AniList API v2 GraphQL OAuth2 API](https://apis.io/collections/anilist/open-anilist-oauth2-api/)
+
+#### Overlays (2)
+
+OpenAPI overlays, including conversational phrasing for each operation.
+
+- [AniList Certification Overlay](https://apis.io/overlays/anilist/anilist-certification-overlay/)
+- [AniList Oauth2 Api Certification Overlay](https://apis.io/overlays/anilist/anilist-oauth2-api-certification-overlay/)
 
 #### Governance rules (2)
 
@@ -212,14 +219,26 @@ Spectral rulesets for the provider's contracts.
 
 Authentication, trust centre, and vulnerability disclosure.
 
-- [Anilist Authentication](https://apis.io/security/anilist/anilist-authentication/)
-- [Anilist Domain Security](https://apis.io/security/anilist/anilist-domain-security/)
+- [AniList Authentication](https://apis.io/security/anilist/anilist-authentication/)
+- [AniList Domain Security](https://apis.io/security/anilist/anilist-domain-security/)
 
 #### OAuth scopes (1)
 
 The permissions the API asks for.
 
-- [Anilist Scopes](https://apis.io/scopes/anilist/anilist-scopes/)
+- [AniList Scopes](https://apis.io/scopes/anilist/anilist-scopes/)
+
+#### Plans and pricing (1)
+
+Published plans, tiers and prices.
+
+- [AniList Plans Pricing](https://apis.io/plans/anilist/anilist-plans-pricing/)
+
+#### FinOps (1)
+
+What the API costs to run, by operation.
+
+- [AniList Finops](https://apis.io/finops/anilist/anilist-finops/)
 
 ## Where to find this API
 
